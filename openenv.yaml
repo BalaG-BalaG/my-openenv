@@ -1,7 +1,30 @@
 spec_version: 1
-name: my_env
+name: my_git_env
 type: space
 runtime: fastapi
 app: server.app:app
 port: 8000
 
+benchmark: git_conflict
+description: "Resolving real-world Git merge conflicts programmatically."
+tasks:
+  - id: "easy"
+    name: "Easy Conflict"
+    description: "Resolving a simple 1-file Git merge conflict."
+    difficulty: "easy"
+    entrypoint: "server.my_env_environment:MyEnvironment"
+    grader: "server.tasks:grade_state"
+  
+  - id: "medium"
+    name: "Medium Conflict"
+    description: "Resolving a multi-file Git merge conflict."
+    difficulty: "medium"
+    entrypoint: "server.my_env_environment:MyEnvironment"
+    grader: "server.tasks:grade_state"
+  
+  - id: "hard"
+    name: "Hard Conflict"
+    description: "Resolving a conflict that requires passing a Pytest file."
+    difficulty: "hard"
+    entrypoint: "server.my_env_environment:MyEnvironment"
+    grader: "server.tasks:grade_state"
