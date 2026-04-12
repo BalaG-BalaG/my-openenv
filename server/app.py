@@ -26,8 +26,15 @@ Usage:
 import os
 import uvicorn
 from openenv.core.env_server.http_server import create_app
-from models import MyAction, MyObservation
-from server.my_env_environment import MyEnvironment
+
+try:
+    # The Validator needs this (Package Mode)
+    from ..models import MyAction, MyObservation
+    from .my_env_environment import MyEnvironment
+except (ImportError, ValueError, ModuleNotFoundError):
+    # Hugging Face needs this (Script Mode)
+    from models import MyAction, MyObservation
+    from server.my_env_environment import MyEnvironment
 
 app = create_app(
     MyEnvironment,
@@ -39,11 +46,10 @@ app = create_app(
 
 def main(host: str = "0.0.0.0", port: int = 8000):
     """Entry point required by the OpenEnv multi-mode deployment validator."""
-    # Allow environment variable PORT to override (standard for cloud)
     port = int(os.environ.get("PORT", port))
     uvicorn.run(app, host=host, port=port)
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8000)
